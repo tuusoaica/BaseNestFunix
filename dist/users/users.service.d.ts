@@ -1,14 +1,55 @@
-import { Model } from 'mongoose';
+import { PrismaService } from '../prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { User, UserDocument } from './schemas/user.schema';
 export declare class UsersService {
-    private userModel;
-    constructor(userModel: Model<UserDocument>);
-    create(createUserDto: CreateUserDto): Promise<User>;
-    findOneByEmail(email: string): Promise<UserDocument | null>;
-    findAll(): Promise<User[]>;
-    findOne(id: number): Promise<User | null>;
-    update(id: number, updateUserDto: UpdateUserDto): Promise<User | null>;
-    remove(id: number): Promise<User | null>;
+    private prisma;
+    constructor(prisma: PrismaService);
+    create(createUserDto: CreateUserDto): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    findAll(): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }[]>;
+    findOne(id: number): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    findByEmail(email: string): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    } | null>;
+    update(id: number, updateUserDto: UpdateUserDto): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    remove(id: number): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
 }

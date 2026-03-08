@@ -4,9 +4,44 @@ import { UpdateUserDto } from './dto/update-user.dto';
 export declare class UsersController {
     private readonly usersService;
     constructor(usersService: UsersService);
-    create(createUserDto: CreateUserDto): Promise<import("./schemas/user.schema").User>;
-    findAll(): Promise<import("./schemas/user.schema").User[]>;
-    findOne(id: string): Promise<import("./schemas/user.schema").User | null>;
-    update(id: string, updateUserDto: UpdateUserDto): Promise<import("./schemas/user.schema").User | null>;
-    remove(id: string): Promise<import("./schemas/user.schema").User | null>;
+    create(createUserDto: CreateUserDto): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    findAll(): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }[]>;
+    findOne(id: number): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    update(id: number, updateUserDto: UpdateUserDto): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    remove(id: number): Promise<{
+        email: string;
+        password: string;
+        name: string | null;
+        id: number;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
 }

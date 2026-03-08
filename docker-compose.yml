@@ -5,22 +5,26 @@ services:
     build: .
     ports:
       - '${APP_PORT:-3000}:3000'
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
     env_file:
       - .env
     depends_on:
-      - mongodb
+      - postgres
     networks:
       - nest-network
 
-  mongodb:
-    image: mongo:latest
+  postgres:
+    image: postgres:15-alpine
+    restart: always
     ports:
-      - '${DB_PORT:-27017}:27017'
+      - '${POSTGRES_PORT:-5432}:5432'
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${DB_USER:-admin}
-      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-nest_db}
     volumes:
-      - mongodb_data:/data/db
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - nest-network
 
@@ -29,4 +33,4 @@ networks:
     driver: bridge
 
 volumes:
-  mongodb_data:
+  postgres_data:
